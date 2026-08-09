@@ -16,31 +16,15 @@ CYAN="\033[36m"
 WHITE="\033[37m"
 RESET="\033[0m"
 
-# // -- FUNCTION -- \\
-function confirmChoise() {
-	# FUNCTION PARAMETER :
-	# $1 = The file that we want replace
-	printf "$YELLOW"
-	printf "The file $1 already exist. Did you want do a backup and overwrite it ? (Y/n): "
-	printf "$RESET"
-	read c
-	if	[ "$c" == "y" ] || \
-			[ "$c" == "Y" ] || \
-			[ "$c" == "yes" ] || \
-			[ "$c" == "Yes" ] || \
-			[ "$c" == "YES" ]; then
-		return 1
-	else
-		return 0
-	fi
-}
+nb_file_copied=0
 
+# // -- FUNCTION -- \\
 function safecpy() {
 	# FUNCTION PARAMETER :
 	# $1 = The destination of the file
 	# $2 = The source of the file
 	if [ "$1" == "$2" ]; then
-		return
+		return 0
 	fi
 	if [ -f $1 ]; then
 		printf "$YELLOW"
@@ -53,9 +37,9 @@ function safecpy() {
 				[ "$c" != "Yes" ] && \
 				[ "$c" != "YES" ]; then
 			printf "$RED"
-			printf "[!] The file %s was not copy to %s" $2 $1
+			printf "[!] The file %s was not copy to %s\n" $2 $1
 			printf "$RESET"
-			return
+			return 0
 		fi
 		cp $1 "$1_backup"
 	fi
@@ -63,6 +47,7 @@ function safecpy() {
 	printf "$GREEN"
 	printf "[+] The file %s was successfully copy to %s\n" $2 $1
 	printf "$RESET"
+	return 1
 }
 
 # -- WALLPAPER CONFIGURATION --
@@ -73,4 +58,27 @@ safecpy "$WALLPAPER_LOCATION" "$ANIMATED_WALLPAPER"
 safecpy "$WALLPAPER_LOCATION" "$STATIC_WALLPAPER"
 
 # -- HYPRLAND CONFIGURATION --
+mkdir -p "/home/$USER/.config/hypr"
 safecpy "/home/$USER/.config/hypr/hyprland.lua" "./config/hypr/hyprland.lua"
+safecpy "/home/$USER/.config/hypr/hypridle.conf" "./config/hypr/hypridle.conf"
+safecpy "/home/$USER/.config/hypr/hyprlock.conf" "./config/hypr/hyprlock.conf"
+
+mkdir -p "/home/$USER/.config/hypr/hyprlock"
+safecpy "/home/$USER/.config/hypr/hyprlock/songController.sh" "./config/hypr/hyprlock/songController.sh"
+
+# -- ROFI CONFIGURATION --
+mkdir -p "/home/$USER/.config/rofi"
+safecpy "/home/$USER/.config/rofi/config.rasi" "./config/rofi/config.rasi"
+
+# -- KITTY CONFIGURATION --
+mkdir -p "/home/$USER/.config/kitty"
+safecpy "/home/$USER/.config/kitty/kitty.conf" "./config/kitty/kitty.conf"
+safecpy "/home/$USER/.config/kitty/current-theme.conf" "./config/kitty/current-theme.conf"
+
+# -- FASTFETCH CONFIGURATION --
+mkdir -p "/home/$USER/.config/fastfetch"
+safecpy "/home/$USER/.config/fastfetch/config.jsonc" "./config/fastfetch/config.jsonc"
+safecpy "/home/$USER/.config/fastfetch/moon.ascii" "./config/fastfetch/moon.ascii"
+safecpy "/home/$USER/.config/fastfetch/music.sh" "./config/fastfetch/music.sh"
+
+printf "Have copy %s file.\n" $nb_file_copied
