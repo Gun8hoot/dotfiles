@@ -54,31 +54,50 @@ function safecpy() {
 printf "${GREEN}[+] Creating directory at %s\n${RESET}" $WALLPAPER_LOCATION
 mkdir -p $WALLPAPER_LOCATION
 
+
 safecpy "$WALLPAPER_LOCATION" "$ANIMATED_WALLPAPER"
+nb_file_copied=$(($nb_file_copied + $?))
 safecpy "$WALLPAPER_LOCATION" "$STATIC_WALLPAPER"
+nb_file_copied=$(($nb_file_copied + $?))
 
 # -- HYPRLAND CONFIGURATION --
 mkdir -p "/home/$USER/.config/hypr"
 safecpy "/home/$USER/.config/hypr/hyprland.lua" "./config/hypr/hyprland.lua"
+nb_file_copied=$(($nb_file_copied + $?))
 safecpy "/home/$USER/.config/hypr/hypridle.conf" "./config/hypr/hypridle.conf"
+nb_file_copied=$(($nb_file_copied + $?))
 safecpy "/home/$USER/.config/hypr/hyprlock.conf" "./config/hypr/hyprlock.conf"
-
+nb_file_copied=$(($nb_file_copied + $?))
 mkdir -p "/home/$USER/.config/hypr/hyprlock"
 safecpy "/home/$USER/.config/hypr/hyprlock/songController.sh" "./config/hypr/hyprlock/songController.sh"
+nb_file_copied=$(($nb_file_copied + $?))
 
 # -- ROFI CONFIGURATION --
 mkdir -p "/home/$USER/.config/rofi"
 safecpy "/home/$USER/.config/rofi/config.rasi" "./config/rofi/config.rasi"
+nb_file_copied=$(($nb_file_copied + $?))
 
 # -- KITTY CONFIGURATION --
 mkdir -p "/home/$USER/.config/kitty"
 safecpy "/home/$USER/.config/kitty/kitty.conf" "./config/kitty/kitty.conf"
+nb_file_copied=$(($nb_file_copied + $?))
 safecpy "/home/$USER/.config/kitty/current-theme.conf" "./config/kitty/current-theme.conf"
+nb_file_copied=$(($nb_file_copied + $?))
 
 # -- FASTFETCH CONFIGURATION --
 mkdir -p "/home/$USER/.config/fastfetch"
 safecpy "/home/$USER/.config/fastfetch/config.jsonc" "./config/fastfetch/config.jsonc"
+nb_file_copied=$(($nb_file_copied + $?))
 safecpy "/home/$USER/.config/fastfetch/moon.ascii" "./config/fastfetch/moon.ascii"
+nb_file_copied=$(($nb_file_copied + $?))
 safecpy "/home/$USER/.config/fastfetch/music.sh" "./config/fastfetch/music.sh"
+nb_file_copied=$(($nb_file_copied + $?))
+
+# -- ZED CONFIGURATION --
+mkdir -p "/home/$USER/.config/zed"
+safecpy "/home/$USER/.config/zed/settings.json" "./config/zed/settings.json"
+nb_file_copied=$(($nb_file_copied + $?))
+safecpy "/home/$USER/.config/zed/tasks.json" "./config/zed/tasks.json"
+nb_file_copied=$(($nb_file_copied + $?))
 
 printf "Have copy %s file.\n" $nb_file_copied
