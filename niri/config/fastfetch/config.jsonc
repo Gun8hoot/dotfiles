@@ -1,0 +1,103 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "display": {
+    "separator": ": "
+  },
+  "logo": {
+    "source": "/home/gun8hoot/.config/fastfetch/moon.ascii",
+    "padding": {
+      "top": 3,
+      "right": 4,
+      "left": 4
+    },
+    "color": {"1":"light_white"}
+  },
+  "modules": [
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[33m╔══════╣ HARDWARE ╠══════\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": "╠═  ",
+      "keyColor":"yellow",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "╠═  ",
+      "keyColor":"yellow",
+      "format": "{vendor} {name}"
+    },
+    {
+      "type": "memory",
+      "key": "╠═  ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "disk",
+      "key": "╠═  ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "display",
+      "key": "╠═ 󰍹 ",
+      "keyColor":"yellow",
+      "format":"{width}x{height}@{refresh-rate}hz"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[33m╚════════════════════════\u001b[0m"
+    },
+
+    "break",
+
+    {
+      "type": "custom",
+      "format": "\u001b[33m╔══════╣ SOFTWARE ╠══════\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "╠═ 󰣇 ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "kernel",
+      "key": "╠═  ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "shell",
+      "key": "╠═  ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "packages",
+      "key": "╠═ 󰏓 ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "wm",
+      "key": "╠═  ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "terminal",
+      "key": "╠═  ",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "media",
+      "key": "╠═  ",
+      "format": "{title} - {artist}",
+      "keyColor":"yellow"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[33m╚════════════════════════\u001b[0m"
+    },
+    "break",
+    "colors"
+  ]
+}
